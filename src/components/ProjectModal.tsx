@@ -70,7 +70,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             type="button"
             onClick={onClose}
             aria-label="Tutup Detail Proyek"
-            className={`absolute top-6 right-6 p-2 rounded-xl transition-colors border cursor-pointer ${
+            className={`absolute top-6 right-6 p-2 rounded-xl transition-colors border cursor-pointer z-20 ${
               theme === 'dark'
                 ? 'bg-slate-900 text-slate-400 hover:text-white border-slate-800 hover:bg-slate-800'
                 : 'bg-slate-100 text-slate-500 hover:text-slate-800 border-slate-200 hover:bg-slate-200'
@@ -111,12 +111,25 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Title */}
           <h3
             id="project-modal-title"
-            className={`text-2xl sm:text-3xl font-extrabold tracking-tight mb-4 pr-10 ${
+            className={`text-2xl sm:text-3xl font-extrabold tracking-tight mb-5 pr-10 ${
               theme === 'dark' ? 'text-white' : 'text-slate-900'
             }`}
           >
             {project.title}
           </h3>
+
+          {/* Screenshot Banner inside Modal (when available) */}
+          {project.imageBanner && (
+            <div className={`mb-6 rounded-2xl overflow-hidden border ${
+              theme === 'dark' ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-slate-100'
+            }`}>
+              <img
+                src={project.imageBanner}
+                alt={`Preview ${project.title}`}
+                className="w-full aspect-[16/9] object-cover"
+              />
+            </div>
+          )}
 
           {/* Full Narrative Description */}
           <div className={`p-4 rounded-2xl mb-6 border ${

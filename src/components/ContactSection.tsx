@@ -41,7 +41,7 @@ export const ContactSection: React.FC = () => {
           <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
             theme === 'dark' ? 'text-white' : 'text-slate-900'
           }`}>
-            Let's Work Together
+            Mari Berkolaborasi
           </h2>
           <div className="h-1 w-16 bg-gradient-to-r from-blue-500 to-cyan-400 mx-auto mt-3 rounded-full" />
           <p className={`mt-4 text-base sm:text-lg leading-relaxed ${

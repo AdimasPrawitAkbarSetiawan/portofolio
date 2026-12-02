@@ -71,9 +71,9 @@ export const HeroSection: React.FC = () => {
                 <h2 className={`text-lg sm:text-xl md:text-2xl font-semibold tracking-wide flex flex-wrap items-center gap-2 ${
                   theme === 'dark' ? 'text-slate-200' : 'text-slate-700'
                 }`}>
-                  <span className="text-blue-500">Junior Web Developer</span>
+                  <span className="text-blue-500">IT Support</span>
                   <span className="text-slate-400">•</span>
-                  <span className="text-cyan-500">IT Support</span>
+                  <span className="text-cyan-500">Web Developer</span>
                   <span className="text-slate-400">•</span>
                   <span className="text-indigo-400">Networking</span>
                 </h2>

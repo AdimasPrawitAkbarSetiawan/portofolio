@@ -13,6 +13,8 @@ export interface Project {
   demoUrl?: string;   // Sediakan URL jika ada, biarkan string kosong jika belum
   demoLabel?: string; // Label khusus tombol demo (mis. "Mainkan Game")
   imageBanner?: string;
+  privacyNote?: string;
+  visualHighlights?: string[];
   accentColor?: string;
 }
 
@@ -86,7 +88,7 @@ export const portfolioData: PortfolioData = {
     displayName: "Adimas Akbar",
     headline: "IT Support & Web Developer | Fresh Graduate D3 Teknik Informatika",
     subHeadline: "Lulusan D3 Teknik Informatika Politeknik Negeri Cilacap (IPK 3,30)",
-    bio: "Lulusan D3 Teknik Informatika Politeknik Negeri Cilacap (IPK 3,30) yang berminat di bidang IT support, jaringan, dan web developer. Berpengalaman magang di PT Sketsa Instrumentasi Persada, terlibat dalam pemasangan jaringan di beberapa kantor, dukungan IT, dan pembuatan company profile. Menyelesaikan Tugas Akhir berupa SIMP-PRO, sistem manajemen pengajuan proyek berbasis web, mulai dari analisis kebutuhan, perancangan, hingga pengujian. Aktif di organisasi dan kegiatan kampus (BEM), terbiasa berkomunikasi, bekerja dalam tim, dan bertanggung jawab. Cepat belajar dan siap berkontribusi di lingkungan kerja profesional.",
+    bio: "Lulusan D3 Teknik Informatika Politeknik Negeri Cilacap (IPK 3,30) yang berfokus pada IT Support, instalasi jaringan, dan pengembangan web modern. Berpengalaman magang industri di PT Sketsa Instrumentasi Persada serta aktif merancang aplikasi web dan web game interaktif.",
     location: "Cakung, Jakarta Timur, Indonesia",
     availability: "Siap Berkontribusi & Terbuka untuk Peluang Kerja",
     // Foto profil resmi
@@ -199,14 +201,38 @@ export const portfolioData: PortfolioData = {
       title: "Staff Divisi Luar Kampus BEM Politeknik Negeri Cilacap",
       company: "BEM Politeknik Negeri Cilacap",
       period: "2023 – 2024",
-      roleType: "Organisasi Kemahasiswaan",
+      roleType: "Pengurus Organisasi",
       highlight: true,
       responsibilities: [
-        "Ketua Kegiatan “MIRACLE OF RAMADHAN” yang merupakan kegiatan tahunan BEM Politeknik Negeri Cilacap.",
-        "Ketua Divisi Luar Kampus pada kegiatan PKKMB PNC 2024.",
-        "Anggota Divisi Perkab pada kegiatan “DUTA KAMPUS PNC 2024”.",
+        "Menjadi pengurus aktif Divisi Luar Kampus yang menjembatani komunikasi dan kerja sama eksternal BEM PNC.",
         "Aktif berpartisipasi dalam berbagai kegiatan dan program kerja BEM PNC sebagai staff maupun koordinator acara.",
-        "Mengelola koordinasi tim kepanitiaan, komunikasi antar-divisi, serta kelancaran teknis pelaksanaan berbagai agenda kampus.",
+        "Berkoordinasi lintas divisi untuk mendukung kelancaran operasional dan teknis pelaksanaan agenda kemahasiswaan.",
+      ],
+    },
+    {
+      id: "bem-mor",
+      category: "organization",
+      title: "Ketua Kegiatan “Miracle of Ramadhan”",
+      company: "BEM Politeknik Negeri Cilacap",
+      period: "2024",
+      roleType: "Kepemimpinan & Koordinator Acara",
+      responsibilities: [
+        "Memimpin perencanaan konsep, pembagian tugas panitia, dan jadwal pelaksanaan kegiatan tahunan BEM PNC.",
+        "Mengkoordinasikan seluruh divisi kepanitiaan agar rangkaian acara berjalan tertib, tepat waktu, dan sesuai target.",
+        "Menjaga komunikasi aktif dengan pengurus BEM, pihak kampus, dan peserta selama persiapan hingga evaluasi acara.",
+      ],
+    },
+    {
+      id: "bem-pkkmb",
+      category: "organization",
+      title: "Ketua Divisi Luar Kampus PKKMB PNC 2024 & Kepanitiaan Duta Kampus",
+      company: "BEM Politeknik Negeri Cilacap",
+      period: "2024",
+      roleType: "Kepanitiaan & Logistik Acara",
+      responsibilities: [
+        "Memimpin Divisi Luar Kampus pada kegiatan Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (PKKMB) PNC 2024.",
+        "Berperan sebagai Anggota Divisi Perlengkapan (Perkab) pada kegiatan “Duta Kampus PNC 2024”.",
+        "Terbiasa bekerja cepat di lapangan, mengatur kebutuhan teknis acara, serta berkolaborasi dalam tim besar.",
       ],
     },
   ],
@@ -277,6 +303,14 @@ export const portfolioData: PortfolioData = {
         { name: "Negosiasi Transaksi" },
       ],
     },
+    {
+      title: "Bahasa",
+      description: "Kemampuan komunikasi lisan dan tulisan untuk kebutuhan kolaborasi kerja maupun dokumentasi teknis.",
+      skills: [
+        { name: "Bahasa Indonesia (Aktif)" },
+        { name: "Bahasa Inggris (Dasar & Teknis)" },
+      ],
+    },
   ],
 
   projects: [
@@ -297,10 +331,12 @@ export const portfolioData: PortfolioData = {
         "Pengujian menyeluruh berbasis Black Box Testing dan dokumentasi teknis lengkap.",
       ],
       statusBadge: "Proyek Tugas Akhir D3",
-      statusNote: "Dikembangkan sebagai proyek tugas akhir akademik D3 Teknik Informatika berdasarkan observasi langsung proses bisnis perusahaan selama magang di PT Sketsa Instrumentasi Persada.",
+      statusNote: "Dikembangkan sebagai proyek tugas akhir akademik D3 Teknik Informatika berdasarkan observasi langsung proses bisnis perusahaan selama magang di PT Sketsa Instrumentasi Persada. Tampilan dashboard tidak dipublikasikan demi menjaga privasi data internal perusahaan.",
       // Isi URL jika sudah diunggah ke GitHub atau Hosting:
       githubUrl: "",
       demoUrl: "",
+      privacyNote: "Dashboard Internal • Privasi Perusahaan",
+      visualHighlights: ["5 Peran Pengguna", "11 Tabel ERD", "Notifikasi WA & PDF"],
       accentColor: "from-blue-600 to-indigo-600",
     },
     {
@@ -323,6 +359,8 @@ export const portfolioData: PortfolioData = {
       // Isi URL jika sudah diunggah ke GitHub atau Hosting:
       githubUrl: "",
       demoUrl: "",
+      privacyNote: "Prototipe Internal • Magang Industri",
+      visualHighlights: ["Responsive Landing Page", "Katalog Layanan", "Kontak Bisnis"],
       accentColor: "from-cyan-600 to-blue-600",
     },
     {
@@ -330,41 +368,43 @@ export const portfolioData: PortfolioData = {
       title: "Tebak Favoritku",
       category: "Web Game Interaktif",
       projectType: "web-game",
-      description: "Game kuis interaktif berbasis web untuk menebak berbagai hal favorit secara seru dan ringan, dapat langsung dimainkan melalui browser di perangkat mobile maupun desktop.",
-      fullDescription: "Tebak Favoritku adalah proyek web game interaktif yang dirancang untuk menghadirkan pengalaman bermain kuis tebak-tebakan preferensi secara seru bersama teman maupun pasangan. Dibangun dengan fokus pada antarmuka yang responsif, navigasi intuitif, serta pengalaman bermain langsung di browser tanpa perlu instalasi aplikasi tambahan.",
+      description: "Game kuis interaktif Party Edition dari Mikuwuww Games untuk menebak berbagai hal favorit secara seru, dapat langsung dimainkan melalui browser di mobile maupun desktop.",
+      fullDescription: "Tebak Favoritku: Party Edition adalah proyek web game interaktif (bagian dari Mikuwuww Games) yang dirancang untuk menghadirkan pengalaman bermain kuis tebak-tebakan preferensi secara seru bersama teman maupun pasangan. Dibangun dengan antarmuka ceria, responsif, dan ringan agar dapat dimainkan langsung di browser tanpa instalasi tambahan, serta dideploy secara publik di Vercel.",
       technologies: ["JavaScript", "HTML & CSS", "Interactive UI", "Vercel"],
       features: [
-        "Permainan kuis tebak favorit interaktif yang dapat langsung dimainkan di browser.",
-        "Desain antarmuka yang ringan, modern, dan responsif untuk mobile maupun desktop.",
+        "Permainan kuis tebak favorit interaktif (Party Edition) langsung di browser.",
+        "Desain antarmuka ceria, ringan, dan responsif untuk smartphone maupun desktop.",
         "Alur permainan interaktif untuk menguji seberapa kenal pemain terhadap preferensi favorit.",
         "Tersedia secara publik melalui deployment di Vercel dengan akses cepat.",
       ],
       statusBadge: "Live di Vercel",
-      statusNote: "Proyek web game mandiri yang sudah dipublikasikan secara online melalui Vercel dan dapat langsung dicoba melalui tombol Mainkan Game.",
+      statusNote: "Proyek web game mandiri (Mikuwuww Games) yang sudah dipublikasikan secara online melalui Vercel dan dapat langsung dimainkan melalui tombol Mainkan Game.",
       githubUrl: "",
       demoUrl: "https://tebakfavoritku.vercel.app/",
       demoLabel: "Mainkan Game",
-      accentColor: "from-violet-600 to-fuchsia-500",
+      imageBanner: "/projects/tebak-favoritku.jpg",
+      accentColor: "from-pink-500 via-rose-500 to-orange-400",
     },
     {
       id: "love-ladders-truth-or-dare",
       title: "Love Ladders: Truth or Dare",
       category: "Web Game Interaktif",
       projectType: "web-game",
-      description: "Game papan ular tangga berbasis web yang dipadukan dengan tantangan Truth or Dare interaktif, dirancang agar seru dimainkan bersama langsung dari browser.",
-      fullDescription: "Love Ladders: Truth or Dare merupakan proyek web game yang menggabungkan keseruan permainan papan ular tangga dengan elemen interaktif Truth or Dare. Dirancang dengan tampilan visual yang menarik, alur giliran yang jelas, serta antarmuka responsif agar nyaman dimainkan di berbagai perangkat dan telah dideploy secara publik di Vercel.",
+      description: "Game papan ular tangga bertema romantis dari Mikuwuww Games yang dipadukan dengan tantangan Truth or Dare interaktif, langsung dimainkan dari browser.",
+      fullDescription: "Love Ladders: Truth or Dare merupakan proyek web game interaktif (bagian dari Mikuwuww Games) yang menggabungkan keseruan permainan papan ular tangga klasik dengan tantangan Truth or Dare. Dirancang dengan ilustrasi visual bertema romantis, alur giliran yang jelas, serta antarmuka responsif di berbagai perangkat dan telah dideploy secara publik di Vercel.",
       technologies: ["JavaScript", "HTML & CSS", "Game Logic", "Vercel"],
       features: [
         "Perpaduan mekanisme permainan papan ular tangga dengan tantangan Truth or Dare.",
         "Gameplay berbasis browser yang langsung dapat dimainkan tanpa perlu unduh aplikasi.",
-        "Tampilan visual tematik dan responsif untuk layar smartphone maupun desktop.",
+        "Tampilan visual pastel tematik dan responsif untuk layar smartphone maupun desktop.",
         "Dideploy secara publik di Vercel sehingga mudah dibagikan dan diakses kapan saja.",
       ],
       statusBadge: "Live di Vercel",
-      statusNote: "Proyek web game mandiri yang sudah dipublikasikan secara online melalui Vercel dan dapat langsung dicoba melalui tombol Mainkan Game.",
+      statusNote: "Proyek web game mandiri (Mikuwuww Games) yang sudah dipublikasikan secara online melalui Vercel dan dapat langsung dimainkan melalui tombol Mainkan Game.",
       githubUrl: "",
       demoUrl: "https://love-ladders-truth-or-dare.vercel.app/",
       demoLabel: "Mainkan Game",
+      imageBanner: "/projects/love-ladders.jpg",
       accentColor: "from-rose-500 to-pink-500",
     },
   ],

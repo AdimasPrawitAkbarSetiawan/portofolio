@@ -10,7 +10,8 @@ import {
   ExternalLink,
   Gamepad2,
   Globe,
-  Layers
+  Layers,
+  Lock
 } from 'lucide-react';
 
 type ProjectFilter = 'all' | 'web-app' | 'web-game';
@@ -110,13 +111,111 @@ export const ProjectsSection: React.FC = () => {
                     : 'bg-white border-slate-200 hover:border-blue-400 hover:shadow-xl'
                 }`}
               >
-                {/* Top Accent Gradient Strip */}
-                <div className={`h-1.5 w-full bg-gradient-to-r ${project.accentColor || 'from-blue-600 to-cyan-500'}`} />
+                {/* Visual Preview Banner */}
+                {project.imageBanner ? (
+                  <a
+                    href={project.demoUrl || '#projects'}
+                    target={hasDemo ? '_blank' : undefined}
+                    rel={hasDemo ? 'noopener noreferrer' : undefined}
+                    className={`relative block aspect-[16/9] w-full overflow-hidden border-b ${
+                      theme === 'dark' ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-slate-100'
+                    }`}
+                    title={hasDemo ? `Buka ${project.title}` : project.title}
+                  >
+                    <img
+                      src={project.imageBanner}
+                      alt={`Tampilan ${project.title}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                    {hasDemo && (
+                      <div className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-950/80 text-emerald-300 border border-emerald-500/40 backdrop-blur-md shadow-md">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                        </span>
+                        <span>{project.statusBadge}</span>
+                      </div>
+                    )}
+                  </a>
+                ) : (
+                  <div
+                    className={`relative aspect-[16/9] w-full overflow-hidden border-b flex flex-col justify-between p-5 sm:p-6 ${
+                      theme === 'dark'
+                        ? 'border-slate-800 bg-[#081229] bg-tech-grid-dark'
+                        : 'border-slate-200 bg-slate-100/90 bg-tech-grid-light'
+                    }`}
+                  >
+                    {/* Gradient Glow Accent */}
+                    <div
+                      className={`absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br ${
+                        project.accentColor || 'from-blue-600 to-indigo-600'
+                      } opacity-20 blur-2xl pointer-events-none`}
+                    />
+                    <div
+                      className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${
+                        project.accentColor || 'from-blue-600 to-cyan-500'
+                      }`}
+                    />
+
+                    {/* Top Privacy Pill */}
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border ${
+                        theme === 'dark'
+                          ? 'bg-slate-900/90 border-slate-700/80 text-slate-300'
+                          : 'bg-white/90 border-slate-300 text-slate-700'
+                      }`}>
+                        <Lock className="w-3 h-3 text-blue-500" />
+                        <span>{project.privacyNote || 'Proyek Internal'}</span>
+                      </span>
+                      <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                        theme === 'dark'
+                          ? 'bg-blue-950/60 text-blue-300 border-blue-800/50'
+                          : 'bg-blue-50 text-blue-700 border-blue-200'
+                      }`}>
+                        {project.statusBadge}
+                      </span>
+                    </div>
+
+                    {/* Center Architectural Summary */}
+                    <div className="relative z-10 my-auto py-2">
+                      <p className={`text-[11px] font-mono uppercase tracking-wider mb-1 ${
+                        theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
+                      }`}>
+                        Preview UI Terbatas (Privasi Perusahaan)
+                      </p>
+                      <p className={`text-base sm:text-lg font-bold leading-snug line-clamp-2 ${
+                        theme === 'dark' ? 'text-white' : 'text-slate-900'
+                      }`}>
+                        {project.title}
+                      </p>
+                    </div>
+
+                    {/* Bottom Visual Highlights */}
+                    {project.visualHighlights && project.visualHighlights.length > 0 && (
+                      <div className="relative z-10 flex flex-wrap gap-1.5">
+                        {project.visualHighlights.map((item, idx) => (
+                          <span
+                            key={idx}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border ${
+                              theme === 'dark'
+                                ? 'bg-slate-900/85 border-slate-700/80 text-slate-300'
+                                : 'bg-white/90 border-slate-200 text-slate-700'
+                            }`}
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div className="p-6 sm:p-8 flex flex-col justify-between flex-grow">
                   <div>
-                    {/* Top Badges */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    {/* Top Category Badge */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
                         isGame
                           ? theme === 'dark'
@@ -133,28 +232,6 @@ export const ProjectsSection: React.FC = () => {
                         )}
                         <span>{project.category}</span>
                       </span>
-
-                      {hasDemo ? (
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
-                          theme === 'dark'
-                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        }`}>
-                          <span className="relative flex h-1.5 w-1.5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                          </span>
-                          <span>{project.statusBadge}</span>
-                        </span>
-                      ) : (
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
-                          theme === 'dark'
-                            ? 'bg-slate-800 text-slate-300 border-slate-700'
-                            : 'bg-slate-100 text-slate-700 border-slate-200'
-                        }`}>
-                          {project.statusBadge}
-                        </span>
-                      )}
                     </div>
 
                     {/* Project Title */}

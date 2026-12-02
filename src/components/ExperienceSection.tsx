@@ -13,7 +13,9 @@ import {
   Tv,
   Gamepad2,
   Info,
-  Layers
+  Layers,
+  Award,
+  Flag
 } from 'lucide-react';
 
 type ExperienceFilter = 'all' | 'work' | 'organization';
@@ -36,6 +38,10 @@ export const ExperienceSection: React.FC = () => {
         return <Car className="w-5 h-5 text-emerald-400" />;
       case 'bem-pnc':
         return <Users className="w-5 h-5 text-indigo-400" />;
+      case 'bem-mor':
+        return <Award className="w-5 h-5 text-indigo-400" />;
+      case 'bem-pkkmb':
+        return <Flag className="w-5 h-5 text-indigo-400" />;
       case 'host-etawaku':
         return <Tv className="w-5 h-5 text-rose-400" />;
       case 'usaha-efootball':

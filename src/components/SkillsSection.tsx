@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { portfolioData } from '../data/portfolioData';
 import type { SkillCategory } from '../data/portfolioData';
-import { 
-  Code2, 
-  Network, 
-  Wrench, 
-  HeartHandshake, 
-  Megaphone, 
+import {
+  Code2,
+  Network,
+  Wrench,
+  HeartHandshake,
+  Megaphone,
+  Languages,
   Sparkles
 } from 'lucide-react';
 
@@ -28,6 +29,8 @@ export const SkillsSection: React.FC = () => {
         return <HeartHandshake className="w-5 h-5 text-emerald-500" />;
       case 'Marketing & Komunikasi':
         return <Megaphone className="w-5 h-5 text-rose-500" />;
+      case 'Bahasa':
+        return <Languages className="w-5 h-5 text-amber-500" />;
       default:
         return <Sparkles className="w-5 h-5 text-blue-500" />;
     }
@@ -59,7 +62,7 @@ export const SkillsSection: React.FC = () => {
           <p className={`mt-4 text-base sm:text-lg leading-relaxed ${
             theme === 'dark' ? 'text-slate-300' : 'text-slate-600'
           }`}>
-            Kompetensi yang telah dipelajari dan dipraktikkan secara riil tanpa metrik persentase buatan.
+            Kompetensi teknis, operasional IT, komunikasi, dan bahasa yang diterapkan dalam proyek akademik, magang industri, maupun karya mandiri.
           </p>
         </div>
 
@@ -133,9 +136,11 @@ export const SkillsSection: React.FC = () => {
               </div>
 
               {/* Bottom tag note */}
-              <div className="mt-6 pt-4 border-t border-slate-800/40 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+              <div className={`mt-6 pt-4 border-t flex items-center justify-between text-[11px] text-slate-400 ${
+                theme === 'dark' ? 'border-slate-800' : 'border-slate-200'
+              }`}>
                 <span>{category.skills.length} Keterampilan</span>
-                <span className="text-blue-400 font-mono">Tervalidasi Praktis</span>
+                <span className="text-blue-500 font-mono">{category.title}</span>
               </div>
             </div>
           ))}
