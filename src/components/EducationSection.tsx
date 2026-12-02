@@ -129,15 +129,26 @@ export const EducationSection: React.FC = () => {
                     }`}>
                       {edu.program}
                     </p>
-                    {edu.period && (
-                      <span className={`text-xs font-mono font-medium px-2.5 py-0.5 rounded-full ${
-                        theme === 'dark'
-                          ? 'bg-slate-800 text-slate-300 border border-slate-700/80'
-                          : 'bg-slate-100 text-slate-700 border border-slate-200'
-                      }`}>
-                        {edu.period}
-                      </span>
-                    )}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {edu.gpa && (
+                        <span className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${
+                          theme === 'dark'
+                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        }`}>
+                          {edu.gpa}
+                        </span>
+                      )}
+                      {edu.period && (
+                        <span className={`text-xs font-mono font-medium px-2.5 py-0.5 rounded-full ${
+                          theme === 'dark'
+                            ? 'bg-slate-800 text-slate-300 border border-slate-700/80'
+                            : 'bg-slate-100 text-slate-700 border border-slate-200'
+                        }`}>
+                          {edu.period}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   {/* Description */}

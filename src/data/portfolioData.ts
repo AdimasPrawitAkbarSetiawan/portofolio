@@ -18,6 +18,7 @@ export interface Project {
 
 export interface ExperienceItem {
   id: string;
+  category: 'work' | 'organization';
   title: string;
   company: string;
   period: string;
@@ -32,6 +33,7 @@ export interface EducationItem {
   institution: string;
   program: string;
   period?: string;
+  gpa?: string;
   description: string;
   iconType: 'college' | 'school';
   logo?: string;
@@ -82,9 +84,9 @@ export const portfolioData: PortfolioData = {
   identity: {
     fullName: "Adimas Prawit Akbar Setiawan",
     displayName: "Adimas Akbar",
-    headline: "Fresh Graduate in Informatics Engineering | Web Developer | IT Support",
-    subHeadline: "Lulusan D3 Teknik Informatika Politeknik Negeri Cilacap",
-    bio: "Lulusan D3 Teknik Informatika Politeknik Negeri Cilacap yang memiliki minat besar pada industri dan teknologi, namun tidak menutup diri pada bidang industri lainnya. Berpengalaman dalam organisasi dan turut berperan aktif di berbagai kegiatan positif. Terampil dalam komunikasi, kepemimpinan, percaya diri, jujur serta loyal dan siap berkontribusi untuk pertumbuhan perusahaan.",
+    headline: "IT Support & Web Developer | Fresh Graduate D3 Teknik Informatika",
+    subHeadline: "Lulusan D3 Teknik Informatika Politeknik Negeri Cilacap (IPK 3,30)",
+    bio: "Lulusan D3 Teknik Informatika Politeknik Negeri Cilacap (IPK 3,30) yang berminat di bidang IT support, jaringan, dan web developer. Berpengalaman magang di PT Sketsa Instrumentasi Persada, terlibat dalam pemasangan jaringan di beberapa kantor, dukungan IT, dan pembuatan company profile. Menyelesaikan Tugas Akhir berupa SIMP-PRO, sistem manajemen pengajuan proyek berbasis web, mulai dari analisis kebutuhan, perancangan, hingga pengujian. Aktif di organisasi dan kegiatan kampus (BEM), terbiasa berkomunikasi, bekerja dalam tim, dan bertanggung jawab. Cepat belajar dan siap berkontribusi di lingkungan kerja profesional.",
     location: "Cakung, Jakarta Timur, Indonesia",
     availability: "Siap Berkontribusi & Terbuka untuk Peluang Kerja",
     // Foto profil resmi
@@ -111,7 +113,7 @@ export const portfolioData: PortfolioData = {
     {
       label: "Pendidikan Terakhir",
       value: "D3 Teknik Informatika",
-      detail: "Politeknik Negeri Cilacap",
+      detail: "Politeknik Negeri Cilacap • IPK 3,30",
     },
     {
       label: "Bidang Minat",
@@ -121,50 +123,51 @@ export const portfolioData: PortfolioData = {
     {
       label: "Pengalaman Kerja",
       value: "Magang & Operasional",
-      detail: "IT Industry, Logistik & Wirausaha",
+      detail: "IT Support, Jaringan, Logistik & Live Host",
     },
     {
       label: "Karakter Kerja",
       value: "Adaptif & Bertanggung Jawab",
-      detail: "Teliti, Disiplin, dan Mau Belajar",
+      detail: "Teliti, Berpikir Analitis, dan Disiplin",
     },
   ],
 
   experiences: [
     {
       id: "host-etawaku",
-      title: "Host Live Tiktok Produk Etawaku Platinum",
-      company: "PT Ethos Kreatif Indonesia (Cabang Gunung Simping Cilacap)",
-      period: "Februari 2026 – Sekarang",
+      category: "work",
+      title: "Freelance Host Live TikTok – Produk Etawaku Platinum",
+      company: "PT Ethos Kreatif Indonesia (Cabang Gunung Simping, Cilacap)",
+      period: "Februari 2026 – November 2026",
       roleType: "Live Streaming & Digital Marketing",
       highlight: true,
       responsibilities: [
-        "Menjadi host dalam sesi live streaming TikTok untuk mempromosikan produk susu kambing Etawaku.",
-        "Berinteraksi secara langsung dengan penonton serta menjawab pertanyaan terkait produk.",
-        "Membantu meningkatkan engagement dan mendorong minat pembelian selama sesi live.",
-        "Mengembangkan kemampuan komunikasi, public speaking, dan pemasaran melalui media sosial.",
+        "Menjadi host dalam sesi live streaming TikTok untuk mempromosikan produk susu kambing Etawaku Platinum.",
+        "Menyampaikan keunggulan produk secara komunikatif dan menjawab pertanyaan calon pembeli secara langsung selama sesi live.",
+        "Membantu meningkatkan engagement penonton dan mendorong minat pembelian secara aktif.",
+        "Mengembangkan kemampuan komunikasi publik, public speaking, dan pemasaran digital melalui media sosial.",
       ],
     },
     {
       id: "pt-sketsa",
-      title: "Web Developer Intern / IT Support Intern",
+      category: "work",
+      title: "Magang IT Support & Teknisi Jaringan (Web Developer Intern)",
       company: "PT Sketsa Instrumentasi Persada",
-      period: "18 Agustus 2025 – 15 Desember 2025",
+      period: "Agustus 2025 – Desember 2025",
       roleType: "Magang Industri & Proyek Tugas Akhir",
       highlight: true,
       responsibilities: [
-        "Mengembangkan website company profile menggunakan HTML, CSS, dan JavaScript.",
-        "Mengerjakan tugas akhir berupa Sistem Manajemen Pengajuan Proyek (SIMP-PRO) berbasis website menggunakan Laravel, PHP, dan MySQL.",
-        "Membantu pengelolaan dokumen, data administrasi, data inventaris, dan arsip proyek perusahaan.",
-        "Membantu pemasangan access point, pemeriksaan koneksi Wi-Fi, penataan kabel jaringan, serta pemeliharaan berkala perangkat dan server.",
-        "Membantu pemeriksaan dan perbaikan perangkat komunikasi HT (Handy Talky).",
-        "Membuat materi desain company profile menggunakan Canva untuk kebutuhan visual perusahaan.",
-        "Mendukung kelancaran kegiatan administrasi dan operasional kantor sehari-hari.",
+        "Mengikuti proyek instalasi jaringan komputer di beberapa kantor klien serta memasang perangkat Wi-Fi sebagai teknisi lapangan.",
+        "Membantu menyusun dan mengembangkan website company profile perusahaan menggunakan HTML, CSS, JavaScript, dan Canva.",
+        "Mengerjakan Tugas Akhir berupa Sistem Manajemen Pengajuan Proyek (SIMP-PRO) berbasis web menggunakan Laravel, MySQL, dan Tailwind CSS.",
+        "Membantu pemasangan access point, crimping & penataan kabel LAN, pemeriksaan koneksi Wi-Fi, serta pemeliharaan berkala perangkat IT dan server.",
+        "Membantu pemeriksaan dan perbaikan perangkat komunikasi HT (Handy Talky) serta pengelolaan dokumen dan arsip inventaris kantor.",
       ],
-      note: "Pekerjaan dilakukan sebagai bagian dari program magang industri. Proyek tugas akhir dikembangkan sebagai proyek akademik berdasarkan observasi langsung di lapangan.",
+      note: "Pekerjaan dilakukan sebagai bagian dari program magang industri. Proyek tugas akhir SIMP-PRO dikembangkan berdasarkan analisis kebutuhan langsung di lapangan.",
     },
     {
       id: "usaha-efootball",
+      category: "work",
       title: "Jasa Menjual, Membeli dan Menukar Akun Game",
       company: "Mikuwuww Store",
       period: "2024 – 2025",
@@ -178,27 +181,32 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "dc-cakung",
-      title: "Daily Worker",
+      category: "work",
+      title: "Daily Worker Gudang Shopee",
       company: "DC Cakung, Jakarta Timur",
       period: "Mei 2023 – Juli 2023",
       roleType: "Operasional Logistik",
       responsibilities: [
-        "Menyortir paket sesuai dengan prosedur operasional.",
-        "Membantu proses pemuatan dan pemindahan paket di dalam gudang.",
+        "Menyortir dan memindahkan paket sesuai prosedur operasional (SOP) di dalam gudang.",
+        "Membantu proses pemuatan paket untuk mendukung kelancaran distribusi harian.",
         "Bekerja sama dengan anggota tim untuk mencapai target operasional harian.",
         "Menjaga lingkungan kerja tetap bersih, tertata, dan aman.",
       ],
     },
     {
       id: "bem-pnc",
-      title: "Staff BEM Politeknik Negeri Cilacap",
+      category: "organization",
+      title: "Staff Divisi Luar Kampus BEM Politeknik Negeri Cilacap",
       company: "BEM Politeknik Negeri Cilacap",
       period: "2023 – 2024",
-      roleType: "Aktivitas Organisasi Mahasiswa",
+      roleType: "Organisasi Kemahasiswaan",
+      highlight: true,
       responsibilities: [
-        "Ketua Kegiatan “MIRACLE OF RAMADHAN” yang merupakan kegiatan tahunan BEM PNC.",
+        "Ketua Kegiatan “MIRACLE OF RAMADHAN” yang merupakan kegiatan tahunan BEM Politeknik Negeri Cilacap.",
         "Ketua Divisi Luar Kampus pada kegiatan PKKMB PNC 2024.",
         "Anggota Divisi Perkab pada kegiatan “DUTA KAMPUS PNC 2024”.",
+        "Aktif berpartisipasi dalam berbagai kegiatan dan program kerja BEM PNC sebagai staff maupun koordinator acara.",
+        "Mengelola koordinasi tim kepanitiaan, komunikasi antar-divisi, serta kelancaran teknis pelaksanaan berbagai agenda kampus.",
       ],
     },
   ],
@@ -206,7 +214,7 @@ export const portfolioData: PortfolioData = {
   skills: [
     {
       title: "Web Development",
-      description: "Kemampuan pemrograman web front-end, back-end, dan game web interaktif yang telah dipelajari serta diimplementasikan pada proyek nyata.",
+      description: "Kemampuan analisis sistem, pemrograman web, pengujian aplikasi, dan pengembangan web game interaktif pada proyek nyata.",
       skills: [
         { name: "HTML" },
         { name: "CSS" },
@@ -216,30 +224,30 @@ export const portfolioData: PortfolioData = {
         { name: "MySQL" },
         { name: "React" },
         { name: "Tailwind CSS" },
-        { name: "Bootstrap" },
+        { name: "Analisis Sistem (UML, Flowchart, ERD)" },
+        { name: "Black Box Testing & Skenario Uji" },
       ],
     },
     {
       title: "IT Support & Networking",
-      description: "Dukungan operasional perangkat keras, jaringan lokal, pemeliharaan sistem, dan penanganan kendala teknis.",
+      description: "Dukungan operasional perangkat keras, instalasi jaringan kantor, pemeliharaan sistem, dan penanganan kendala teknis.",
       skills: [
         { name: "Troubleshooting Komputer & Jaringan" },
-        { name: "Konfigurasi & Tes Wi-Fi" },
-        { name: "Pemasangan Access Point" },
-        { name: "Penataan & Pemasangan Kabel LAN" },
+        { name: "Crimping & Penataan Kabel LAN" },
+        { name: "Pemasangan Access Point & Wi-Fi" },
+        { name: "Instalasi Jaringan Kantor" },
         { name: "Pemeliharaan Perangkat IT & Server" },
-        { name: "Dasar Pengelolaan Database" },
+        { name: "Dokumentasi Teknis" },
       ],
     },
     {
       title: "Tools & Administrasi",
       description: "Alat bantu kerja produktivitas, deployment web, manajemen versi kode sumber, serta aplikasi perkantoran sehari-hari.",
       skills: [
+        { name: "Microsoft Office (Word & Excel)" },
         { name: "Git & GitHub" },
         { name: "Vercel" },
         { name: "Visual Studio Code" },
-        { name: "Microsoft Word" },
-        { name: "Microsoft Excel" },
         { name: "Canva" },
         { name: "Laragon" },
       ],
@@ -248,13 +256,13 @@ export const portfolioData: PortfolioData = {
       title: "Soft Skills",
       description: "Karakter kerja dan kemampuan interpersonal yang mendukung kolaborasi dalam lingkungan kerja profesional.",
       skills: [
+        { name: "Ketelitian & Kecermatan" },
+        { name: "Integritas & Tanggung Jawab" },
         { name: "Komunikasi Interpersonal" },
-        { name: "Kerja Sama Tim" },
-        { name: "Adaptabilitas Cepat" },
+        { name: "Berpikir Analitis" },
         { name: "Manajemen Waktu" },
         { name: "Pemecahan Masalah (Problem Solving)" },
-        { name: "Ketelitian Data" },
-        { name: "Disiplin & Tanggung Jawab" },
+        { name: "Kerja Sama Tim" },
       ],
     },
     {
@@ -278,16 +286,15 @@ export const portfolioData: PortfolioData = {
       category: "Web Application / Proyek Tugas Akhir",
       projectType: "web-app",
       description: "Aplikasi berbasis website yang dikembangkan untuk membantu pengelolaan pengajuan dan persetujuan proyek, kebutuhan material, informasi kontrak, dan pemantauan progres proyek.",
-      fullDescription: "SIMP-PRO dirancang untuk mengotomasi alur administrasi proyek mulai dari drafting oleh tim marketing, evaluasi kelayakan anggaran, hingga persetujuan bertingkat oleh pimpinan (owner). Sistem ini mencakup kontrol hak akses pengguna, pencatatan log progres pengerjaan di lapangan, hingga pembuatan laporan berkala dalam format PDF siap cetak.",
-      technologies: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS", "JavaScript"],
+      fullDescription: "SIMP-PRO dirancang mulai dari analisis kebutuhan dan alur pengajuan proyek untuk 5 peran pengguna menggunakan Use Case, Flowchart, Activity Diagram, dan rancangan database 11 tabel (ERD). Sistem dibangun menggunakan Laravel, MySQL, dan Tailwind CSS untuk mengotomasi alur persetujuan bertahap, notifikasi WhatsApp, pengelolaan material & kontrak, dokumentasi progres, hingga ekspor laporan PDF siap cetak beserta pengujian Black Box Testing.",
+      technologies: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS", "UML & ERD"],
       features: [
-        "Pengajuan konsep dan spesifikasi proyek baru oleh marketing.",
-        "Alur verifikasi keputusan persetujuan, penolakan, dan permintaan revisi oleh owner.",
-        "Pengelolaan rincian kebutuhan material dan kalkulasi anggaran proyek.",
-        "Pencatatan informasi kontrak kerja dan status persetujuan klien.",
-        "Dokumentasi tahapan progres dan histori pengerjaan proyek.",
-        "Sistem hak akses bertingkat berbasis peran pengguna (Role-Based Access Control).",
-        "Ekspor laporan komprehensif progres proyek dalam format dokumen PDF.",
+        "Analisis kebutuhan & perancangan sistem 5 peran pengguna (Use Case, Flowchart, Activity Diagram, & ERD 11 tabel).",
+        "Alur pengajuan proyek dan verifikasi persetujuan bertahap (disetujui, ditolak, revisi) oleh pimpinan.",
+        "Integrasi notifikasi WhatsApp untuk pembaruan status pengajuan proyek.",
+        "Pengelolaan rincian kebutuhan material, anggaran, kontrak kerja, dan progres pengerjaan proyek.",
+        "Ekspor laporan progres proyek dalam format PDF siap cetak.",
+        "Pengujian menyeluruh berbasis Black Box Testing dan dokumentasi teknis lengkap.",
       ],
       statusBadge: "Proyek Tugas Akhir D3",
       statusNote: "Dikembangkan sebagai proyek tugas akhir akademik D3 Teknik Informatika berdasarkan observasi langsung proses bisnis perusahaan selama magang di PT Sketsa Instrumentasi Persada.",
@@ -368,15 +375,16 @@ export const portfolioData: PortfolioData = {
       institution: "Politeknik Negeri Cilacap",
       program: "D3 Teknik Informatika",
       period: "2023 – 2026",
+      gpa: "IPK 3,30 / 4,00",
       degreeType: "Pendidikan Tinggi Vokasi",
       location: "Cilacap, Jawa Tengah",
-      description: "Mempelajari pengembangan aplikasi berbasis web, pemrograman, basis data, dan rekayasa perangkat lunak. Mengembangkan sistem manajemen berbasis Laravel dan MySQL sebagai bagian dari proyek akademik dan Tugas Akhir dengan judul Sistem Manajemen Pengajuan Proyek pada PT SKETSA INSTRUMENTASI PERSADA.",
+      description: "Mempelajari pengembangan aplikasi berbasis web, analisis & perancangan sistem, basis data, pengujian perangkat lunak, serta jaringan komputer. Menyelesaikan Tugas Akhir berjudul SIMP-PRO: Sistem Manajemen Pengajuan Proyek pada PT Sketsa Instrumentasi Persada.",
       iconType: "college",
       logo: "/logo-pnc.png",
       highlights: [
-        "Pengembangan Web & Basis Data (PHP, Laravel, MySQL)",
-        "Jaringan Komputer & Pemeliharaan Sistem IT",
-        "Tugas Akhir Berbasis Website: SIMP-PRO",
+        "IPK 3,30 / 4,00 — Lulusan D3 Teknik Informatika",
+        "Pengembangan Web, Basis Data & Analisis Sistem (Laravel, MySQL, UML/ERD)",
+        "Tugas Akhir Berbasis Website: SIMP-PRO (PT Sketsa Instrumentasi Persada)",
       ],
     },
     {
