@@ -39,8 +39,10 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className={`py-20 md:py-28 relative transition-colors ${
-        theme === 'dark' ? 'bg-[#070d1e]' : 'bg-slate-100/60'
+      className={`py-20 md:py-28 relative border-t transition-colors ${
+        theme === 'dark'
+          ? 'bg-[#060b19] border-slate-800/60'
+          : 'bg-white border-slate-200/80'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,8 +109,8 @@ export const ProjectsSection: React.FC = () => {
                 key={project.id}
                 className={`group rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5 ${
                   theme === 'dark'
-                    ? 'bg-slate-900/60 border-slate-800/80 hover:border-blue-600/50 hover:bg-slate-900/90 shadow-xl shadow-black/20'
-                    : 'bg-white border-slate-200 hover:border-blue-400 hover:shadow-xl'
+                    ? 'bg-slate-900/70 border-slate-800/90 hover:border-blue-500/50 hover:bg-slate-900 shadow-xl shadow-black/20'
+                    : 'bg-white border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-xl hover:shadow-slate-200/70'
                 }`}
               >
                 {/* Visual Preview Banner */}

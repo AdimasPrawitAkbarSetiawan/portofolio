@@ -15,31 +15,31 @@ html {
 
 /* Light & Dark root background variables */
 :root {
-  --bg-primary: #f8fafc;
+  --bg-primary: #ffffff;
   --bg-card: #ffffff;
   --text-main: #0f172a;
 }
 
 html.dark {
-  --bg-primary: #070d1e;
+  --bg-primary: #060b19;
   --bg-card: #0c152e;
   --text-main: #f1f5f9;
 }
 
 /* Tech Grid Pattern */
 .bg-tech-grid-dark {
-  background-image: radial-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .bg-tech-grid-light {
-  background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 /* Glow effects */
 .glow-blue {
-  box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 20px 50px -15px rgba(37, 99, 235, 0.25);
 }
 
 .glow-blue-sm {

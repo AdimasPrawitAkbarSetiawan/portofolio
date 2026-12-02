@@ -14,10 +14,12 @@ export const EducationSection: React.FC = () => {
   const { education } = portfolioData;
 
   return (
-    <section 
-      id="education" 
-      className={`py-20 md:py-28 relative transition-colors ${
-        theme === 'dark' ? 'bg-[#060c1d]' : 'bg-slate-50'
+    <section
+      id="education"
+      className={`py-20 md:py-28 relative border-t transition-colors ${
+        theme === 'dark'
+          ? 'bg-[#091124] border-slate-800/60'
+          : 'bg-slate-50 border-slate-200/80'
       }`}
     >
       {/* Background glow effects */}
@@ -54,11 +56,11 @@ export const EducationSection: React.FC = () => {
                 className={`group p-6 sm:p-8 rounded-3xl border transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5 ${
                   isCollege
                     ? theme === 'dark'
-                      ? 'bg-gradient-to-br from-slate-900 via-[#0a1636] to-[#08122c] border-blue-600/40 hover:border-blue-500 shadow-xl shadow-blue-950/20'
-                      : 'bg-white border-blue-200 hover:border-blue-400 shadow-lg shadow-blue-500/5 ring-1 ring-blue-100'
+                      ? 'bg-slate-900/80 border-blue-500/40 hover:border-blue-400 shadow-lg shadow-black/20'
+                      : 'bg-white border-blue-200 hover:border-blue-400 shadow-md shadow-blue-100/50'
                     : theme === 'dark'
-                    ? 'bg-gradient-to-br from-slate-900 via-slate-900/90 to-[#141226] border-slate-800 hover:border-amber-500/50 shadow-xl'
-                    : 'bg-white border-slate-200 hover:border-amber-300 shadow-md shadow-slate-200/50'
+                    ? 'bg-slate-900/70 border-slate-800 hover:border-amber-500/50 shadow-lg shadow-black/20'
+                    : 'bg-white border-slate-200 hover:border-amber-300 shadow-sm hover:shadow-md'
                 }`}
               >
                 <div>

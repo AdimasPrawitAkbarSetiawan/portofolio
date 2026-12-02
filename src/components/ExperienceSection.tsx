@@ -28,33 +28,41 @@ export const ExperienceSection: React.FC = () => {
   const workExperiences = experiences.filter((exp) => exp.category === 'work');
   const orgExperiences = experiences.filter((exp) => exp.category === 'organization');
 
-  const getExperienceIcon = (id: string) => {
+  const getExperienceIcon = (id: string, isHighlight?: boolean) => {
+    const iconClass = isHighlight
+      ? 'w-4 h-4 text-white'
+      : theme === 'dark'
+      ? 'w-4 h-4'
+      : 'w-4 h-4';
+
     switch (id) {
       case 'pt-sketsa':
-        return <Building2 className="w-5 h-5 text-blue-400" />;
+        return <Building2 className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`} />;
       case 'dc-cakung':
-        return <Package className="w-5 h-5 text-amber-400" />;
+        return <Package className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-amber-400' : 'text-amber-600'}`} />;
       case 'gojek':
-        return <Car className="w-5 h-5 text-emerald-400" />;
+        return <Car className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`} />;
       case 'bem-pnc':
-        return <Users className="w-5 h-5 text-indigo-400" />;
+        return <Users className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'}`} />;
       case 'bem-mor':
-        return <Award className="w-5 h-5 text-indigo-400" />;
+        return <Award className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'}`} />;
       case 'bem-pkkmb':
-        return <Flag className="w-5 h-5 text-indigo-400" />;
+        return <Flag className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'}`} />;
       case 'host-etawaku':
-        return <Tv className="w-5 h-5 text-rose-400" />;
+        return <Tv className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-rose-400' : 'text-rose-600'}`} />;
       case 'usaha-efootball':
-        return <Gamepad2 className="w-5 h-5 text-cyan-400" />;
+        return <Gamepad2 className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`} />;
       default:
-        return <Briefcase className="w-5 h-5 text-blue-400" />;
+        return <Briefcase className={`${iconClass} ${isHighlight ? '' : theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`} />;
     }
   };
 
   const renderTimelineList = (items: ExperienceItem[], isOrgSection: boolean) => (
     <div
-      className={`relative border-l-2 ml-4 md:ml-16 space-y-10 ${
-        isOrgSection ? 'border-indigo-500/30' : 'border-blue-500/30'
+      className={`relative border-l-2 ml-4 md:ml-16 space-y-8 ${
+        isOrgSection
+          ? theme === 'dark' ? 'border-indigo-500/30' : 'border-indigo-200'
+          : theme === 'dark' ? 'border-blue-500/30' : 'border-blue-200'
       }`}
     >
       {items.map((exp: ExperienceItem) => {
@@ -67,14 +75,14 @@ export const ExperienceSection: React.FC = () => {
               className={`absolute -left-[17px] top-1.5 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-transform group-hover:scale-110 ${
                 isHighlight
                   ? isOrgSection
-                    ? 'bg-indigo-600 border-white text-white shadow-md shadow-indigo-500/50'
-                    : 'bg-blue-600 border-white text-white shadow-md shadow-blue-500/50'
+                    ? 'bg-indigo-600 border-white dark:border-[#060b19] text-white shadow-md shadow-indigo-500/30'
+                    : 'bg-blue-600 border-white dark:border-[#060b19] text-white shadow-md shadow-blue-500/30'
                   : theme === 'dark'
-                  ? 'bg-slate-900 border-blue-500 text-blue-400'
-                  : 'bg-white border-blue-500 text-blue-600'
+                  ? 'bg-slate-900 border-slate-700 text-blue-400'
+                  : 'bg-white border-slate-300 text-blue-600 shadow-xs'
               }`}
             >
-              {getExperienceIcon(exp.id)}
+              {getExperienceIcon(exp.id, isHighlight)}
             </div>
 
             {/* Experience Card */}
@@ -83,39 +91,47 @@ export const ExperienceSection: React.FC = () => {
                 isHighlight
                   ? isOrgSection
                     ? theme === 'dark'
-                      ? 'bg-gradient-to-br from-slate-900 to-[#141436] border-indigo-500/50 shadow-xl shadow-indigo-950/30 ring-1 ring-indigo-500/25'
-                      : 'bg-white border-indigo-300 shadow-lg ring-1 ring-indigo-200'
+                      ? 'bg-slate-900/80 border-indigo-500/40 shadow-lg shadow-black/20'
+                      : 'bg-white border-indigo-200 shadow-md shadow-indigo-100/60'
                     : theme === 'dark'
-                    ? 'bg-gradient-to-br from-slate-900 to-[#0e1a38] border-blue-600/50 shadow-xl shadow-blue-950/40 ring-1 ring-blue-500/30'
-                    : 'bg-white border-blue-300 shadow-lg ring-1 ring-blue-200'
+                    ? 'bg-slate-900/80 border-blue-500/40 shadow-lg shadow-black/20'
+                    : 'bg-white border-blue-200 shadow-md shadow-blue-100/60'
                   : theme === 'dark'
-                  ? 'bg-slate-900/60 border-slate-800/80 hover:border-slate-700 shadow-sm'
-                  : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
+                  ? 'bg-slate-900/55 border-slate-800/90 hover:border-slate-700'
+                  : 'bg-slate-50/70 border-slate-200 hover:border-slate-300 hover:bg-white shadow-xs'
               }`}
             >
               {/* Header Row: Position, Company, Period */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                      className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                         isHighlight
                           ? isOrgSection
-                            ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/40'
-                            : 'bg-blue-500/20 text-blue-400 border border-blue-500/40'
+                            ? theme === 'dark'
+                              ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+                              : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                            : theme === 'dark'
+                            ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+                            : 'bg-blue-50 text-blue-700 border-blue-200'
                           : theme === 'dark'
-                          ? 'bg-slate-800 text-slate-300'
-                          : 'bg-slate-100 text-slate-700'
+                          ? 'bg-slate-800 text-slate-300 border-slate-700'
+                          : 'bg-white text-slate-700 border-slate-200'
                       }`}
                     >
                       {exp.roleType}
                     </span>
                     {isHighlight && (
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                           isOrgSection
-                            ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
-                            : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                            ? theme === 'dark'
+                              ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+                              : 'bg-indigo-100/80 text-indigo-700 border-indigo-200'
+                            : theme === 'dark'
+                            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                            : 'bg-amber-50 text-amber-700 border-amber-200'
                         }`}
                       >
                         {isOrgSection ? 'Aktif Berorganisasi' : 'Pengalaman Utama'}
@@ -133,7 +149,9 @@ export const ExperienceSection: React.FC = () => {
 
                   <div
                     className={`flex items-center gap-2 text-sm font-medium mt-0.5 ${
-                      isOrgSection ? 'text-indigo-400' : 'text-blue-500'
+                      isOrgSection
+                        ? theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'
+                        : theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
                     }`}
                   >
                     {isOrgSection ? (
@@ -150,12 +168,14 @@ export const ExperienceSection: React.FC = () => {
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono self-start sm:self-center border shrink-0 ${
                     theme === 'dark'
                       ? 'bg-slate-950/80 border-slate-800 text-slate-300'
-                      : 'bg-slate-50 border-slate-200 text-slate-600'
+                      : 'bg-white border-slate-200 text-slate-700'
                   }`}
                 >
                   <Calendar
                     className={`w-3.5 h-3.5 ${
-                      isOrgSection ? 'text-indigo-400' : 'text-blue-500'
+                      isOrgSection
+                        ? theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'
+                        : theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
                     }`}
                   />
                   <span>{exp.period}</span>
@@ -176,7 +196,9 @@ export const ExperienceSection: React.FC = () => {
                     <li key={rIdx} className="flex items-start gap-2.5 text-sm">
                       <CheckCircle2
                         className={`w-4 h-4 shrink-0 mt-0.5 ${
-                          isOrgSection ? 'text-indigo-400' : 'text-blue-500'
+                          isOrgSection
+                            ? theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'
+                            : theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
                         }`}
                       />
                       <span className={theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
@@ -196,7 +218,7 @@ export const ExperienceSection: React.FC = () => {
                       : 'bg-blue-50 border-blue-200 text-blue-800'
                   }`}
                 >
-                  <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <Info className={`w-4 h-4 shrink-0 mt-0.5 ${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`} />
                   <span>{exp.note}</span>
                 </div>
               )}
@@ -216,8 +238,10 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section
       id="experience"
-      className={`py-20 md:py-28 relative transition-colors ${
-        theme === 'dark' ? 'bg-[#070d1e]' : 'bg-slate-100/60'
+      className={`py-20 md:py-28 relative border-t transition-colors ${
+        theme === 'dark'
+          ? 'bg-[#060b19] border-slate-800/60'
+          : 'bg-white border-slate-200/80'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

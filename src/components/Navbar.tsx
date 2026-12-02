@@ -69,8 +69,8 @@ export const Navbar: React.FC = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? theme === 'dark'
-            ? 'bg-[#070d1e]/90 backdrop-blur-md border-b border-blue-900/30 shadow-lg shadow-black/20'
-            : 'bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm'
+            ? 'bg-[#060b19]/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/25'
+            : 'bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm'
           : 'bg-transparent'
       }`}
     >
@@ -219,7 +219,9 @@ export const Navbar: React.FC = () => {
               );
             })}
 
-            <div className="pt-3 mt-2 border-t border-slate-800/50 flex flex-col gap-2">
+            <div className={`pt-3 mt-2 border-t flex flex-col gap-2 ${
+              theme === 'dark' ? 'border-slate-800' : 'border-slate-200'
+            }`}>
               <a
                 href={portfolioData.identity.cvPath}
                 download="CV_Adimas_Prawit_Akbar.pdf"

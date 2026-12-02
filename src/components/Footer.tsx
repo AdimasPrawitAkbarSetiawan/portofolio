@@ -22,8 +22,8 @@ export const Footer: React.FC = () => {
     <footer 
       className={`border-t transition-colors ${
         theme === 'dark' 
-          ? 'bg-[#040814] border-blue-900/30 text-slate-400' 
-          : 'bg-white border-slate-200 text-slate-600'
+          ? 'bg-[#040814] border-slate-800/70 text-slate-400' 
+          : 'bg-slate-50 border-slate-200 text-slate-600'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -116,7 +116,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom copyright line */}
-        <div className="mt-8 pt-6 border-t border-slate-800/40 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <div className={`mt-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 ${
+          theme === 'dark' ? 'border-slate-800/70' : 'border-slate-200'
+        }`}>
           <p>
             &copy; {currentYear} {identity.displayName}. Seluruh hak cipta dilindungi undang-undang.
           </p>

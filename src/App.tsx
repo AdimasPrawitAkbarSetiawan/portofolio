@@ -13,7 +13,7 @@ import { Footer } from './components/Footer';
 export const App: React.FC = () => {
   return (
     <ThemeProvider>
-      <div className="min-h-screen flex flex-col font-sans transition-colors duration-300">
+      <div className="min-h-screen flex flex-col font-sans bg-white text-slate-900 dark:bg-[#060b19] dark:text-slate-100 transition-colors duration-300">
         <Navbar />
         <main className="flex-grow">
           <HeroSection />

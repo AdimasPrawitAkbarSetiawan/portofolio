@@ -26,15 +26,21 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section 
-      id="home" 
-      className={`relative min-h-[92vh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden ${
-        theme === 'dark' ? 'bg-tech-grid-dark' : 'bg-tech-grid-light'
+    <section
+      id="home"
+      className={`relative min-h-[92vh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden transition-colors duration-300 ${
+        theme === 'dark'
+          ? 'bg-[#060b19] bg-tech-grid-dark'
+          : 'bg-white bg-tech-grid-light'
       }`}
     >
       {/* Background ambient glow circles */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 md:w-[32rem] md:h-[32rem] bg-blue-600/15 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-1/3 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className={`absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 md:w-[32rem] md:h-[32rem] rounded-full blur-3xl pointer-events-none ${
+        theme === 'dark' ? 'bg-blue-600/12' : 'bg-blue-400/10'
+      }`} />
+      <div className={`absolute top-1/3 right-10 w-72 h-72 rounded-full blur-3xl pointer-events-none ${
+        theme === 'dark' ? 'bg-cyan-500/8' : 'bg-sky-300/15'
+      }`} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -71,11 +77,11 @@ export const HeroSection: React.FC = () => {
                 <h2 className={`text-lg sm:text-xl md:text-2xl font-semibold tracking-wide flex flex-wrap items-center gap-2 ${
                   theme === 'dark' ? 'text-slate-200' : 'text-slate-700'
                 }`}>
-                  <span className="text-blue-500">IT Support</span>
+                  <span className={theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}>IT Support</span>
                   <span className="text-slate-400">•</span>
-                  <span className="text-cyan-500">Web Developer</span>
+                  <span className={theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}>Web Developer</span>
                   <span className="text-slate-400">•</span>
-                  <span className="text-indigo-400">Networking</span>
+                  <span className={theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'}>Networking</span>
                 </h2>
                 <p className="text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400 mt-1">
                   {identity.fullName} &bull; {identity.subHeadline}
@@ -166,28 +172,30 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-sm sm:max-w-md">
               
-              {/* Outer Glowing Gradient Border Card */}
-              <div className={`relative rounded-3xl p-1 transition-all duration-300 ${
+              {/* Outer Framed Profile Card */}
+              <div className={`relative rounded-3xl p-[1.5px] transition-all duration-300 ${
                 theme === 'dark'
-                  ? 'bg-gradient-to-br from-blue-600 via-indigo-700 to-cyan-500 glow-blue'
-                  : 'bg-gradient-to-br from-blue-500 via-indigo-400 to-cyan-400 shadow-xl'
+                  ? 'bg-gradient-to-br from-blue-500/60 via-slate-700/60 to-cyan-500/50 glow-blue'
+                  : 'bg-gradient-to-br from-blue-200 via-slate-200 to-cyan-200 shadow-xl shadow-slate-200/70'
               }`}>
                 
                 {/* Inner Card Container */}
                 <div className={`rounded-[22px] p-6 flex flex-col items-center text-center backdrop-blur-xl ${
-                  theme === 'dark' ? 'bg-[#091126]' : 'bg-white'
+                  theme === 'dark' ? 'bg-[#0b1329]' : 'bg-white'
                 }`}>
                   
                   {/* Photo Profile Area */}
                   <div className="relative group w-44 h-44 sm:w-52 sm:h-52 mb-5">
-                    {/* Glowing ring behind avatar */}
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 blur-md opacity-40 group-hover:opacity-75 transition-opacity" />
+                    {/* Soft glow behind avatar */}
+                    <div className={`absolute inset-0 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 blur-md transition-opacity ${
+                      theme === 'dark' ? 'opacity-30 group-hover:opacity-55' : 'opacity-15 group-hover:opacity-30'
+                    }`} />
                     
                     {/* Actual Image / Fallback Placeholder */}
                     <div className={`relative w-full h-full rounded-2xl overflow-hidden border-2 flex items-center justify-center ${
                       theme === 'dark'
-                        ? 'bg-slate-900 border-blue-500/50'
-                        : 'bg-slate-100 border-blue-400/50'
+                        ? 'bg-slate-900 border-blue-500/40'
+                        : 'bg-slate-100 border-blue-200'
                     }`}>
                       {!imgError ? (
                         <img
@@ -206,7 +214,9 @@ export const HeroSection: React.FC = () => {
                     </div>
 
                     {/* Floating mini badge: Verified Tech */}
-                    <div className="absolute -bottom-2 -right-2 bg-blue-600 text-white p-2 rounded-xl shadow-lg border-2 border-slate-950 flex items-center justify-center">
+                    <div className={`absolute -bottom-2 -right-2 bg-blue-600 text-white p-2 rounded-xl shadow-lg border-2 flex items-center justify-center ${
+                      theme === 'dark' ? 'border-[#0b1329]' : 'border-white'
+                    }`}>
                       <Terminal className="w-4 h-4" />
                     </div>
                   </div>
@@ -217,58 +227,68 @@ export const HeroSection: React.FC = () => {
                   }`}>
                     {identity.fullName}
                   </h3>
-                  <p className="text-xs font-medium text-blue-500 font-mono mt-0.5">
+                  <p className={`text-xs font-medium font-mono mt-0.5 ${
+                    theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
+                  }`}>
                     D3 Teknik Informatika • PNC
                   </p>
 
                   <p className={`text-xs mt-3 leading-relaxed px-2 ${
-                    theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                    theme === 'dark' ? 'text-slate-400' : 'text-slate-600'
                   }`}>
-                    Fokus pada Web Development, Web Game interaktif, IT Support operasional, & infrastruktur jaringan.
+                    Fokus pada Web Development, Web Game interaktif, IT Support operasional, &amp; infrastruktur jaringan.
                   </p>
 
                   {/* Quick Feature Badges Grid */}
-                  <div className={`grid grid-cols-2 gap-2 w-full mt-5 pt-4 border-t ${
+                  <div className={`grid grid-cols-2 gap-2.5 w-full mt-5 pt-4 border-t ${
                     theme === 'dark' ? 'border-slate-800' : 'border-slate-200'
                   }`}>
                     <div className={`p-2.5 rounded-xl text-left border ${
-                      theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                      theme === 'dark' ? 'bg-slate-900/70 border-slate-800' : 'bg-slate-50 border-slate-200/80'
                     }`}>
-                      <div className="flex items-center gap-1.5 text-blue-500 text-xs font-semibold mb-1">
+                      <div className={`flex items-center gap-1.5 text-xs font-semibold mb-1 ${
+                        theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
+                      }`}>
                         <Globe className="w-3.5 h-3.5" />
                         <span>Web Dev</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">Web Apps & Web Games</p>
+                      <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Web Apps &amp; Web Games</p>
                     </div>
 
                     <div className={`p-2.5 rounded-xl text-left border ${
-                      theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                      theme === 'dark' ? 'bg-slate-900/70 border-slate-800' : 'bg-slate-50 border-slate-200/80'
                     }`}>
-                      <div className="flex items-center gap-1.5 text-cyan-500 text-xs font-semibold mb-1">
+                      <div className={`flex items-center gap-1.5 text-xs font-semibold mb-1 ${
+                        theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'
+                      }`}>
                         <Server className="w-3.5 h-3.5" />
                         <span>IT Support</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">Hardware & System</p>
+                      <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Hardware &amp; System</p>
                     </div>
 
                     <div className={`p-2.5 rounded-xl text-left border ${
-                      theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                      theme === 'dark' ? 'bg-slate-900/70 border-slate-800' : 'bg-slate-50 border-slate-200/80'
                     }`}>
-                      <div className="flex items-center gap-1.5 text-indigo-400 text-xs font-semibold mb-1">
+                      <div className={`flex items-center gap-1.5 text-xs font-semibold mb-1 ${
+                        theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'
+                      }`}>
                         <Wifi className="w-3.5 h-3.5" />
                         <span>Networking</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">LAN, AP & Wi-Fi</p>
+                      <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>LAN, AP &amp; Wi-Fi</p>
                     </div>
 
                     <div className={`p-2.5 rounded-xl text-left border ${
-                      theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                      theme === 'dark' ? 'bg-slate-900/70 border-slate-800' : 'bg-slate-50 border-slate-200/80'
                     }`}>
-                      <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-semibold mb-1">
+                      <div className={`flex items-center gap-1.5 text-xs font-semibold mb-1 ${
+                        theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'
+                      }`}>
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Siap Kerja</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">Adaptif & Disiplin</p>
+                      <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Adaptif &amp; Disiplin</p>
                     </div>
                   </div>
 

@@ -43,10 +43,12 @@ export const SkillsSection: React.FC = () => {
     : skills.filter(s => s.title === activeCategory);
 
   return (
-    <section 
-      id="skills" 
-      className={`py-20 md:py-28 relative transition-colors ${
-        theme === 'dark' ? 'bg-[#060c1d]' : 'bg-slate-50'
+    <section
+      id="skills"
+      className={`py-20 md:py-28 relative border-t transition-colors ${
+        theme === 'dark'
+          ? 'bg-[#091124] border-slate-800/60'
+          : 'bg-slate-50 border-slate-200/80'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -136,11 +138,11 @@ export const SkillsSection: React.FC = () => {
               </div>
 
               {/* Bottom tag note */}
-              <div className={`mt-6 pt-4 border-t flex items-center justify-between text-[11px] text-slate-400 ${
-                theme === 'dark' ? 'border-slate-800' : 'border-slate-200'
+              <div className={`mt-6 pt-4 border-t flex items-center justify-between text-[11px] ${
+                theme === 'dark' ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500'
               }`}>
                 <span>{category.skills.length} Keterampilan</span>
-                <span className="text-blue-500 font-mono">{category.title}</span>
+                <span className={`font-mono ${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`}>{category.title}</span>
               </div>
             </div>
           ))}

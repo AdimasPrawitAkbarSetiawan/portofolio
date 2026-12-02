@@ -28,10 +28,12 @@ export const AboutSection: React.FC = () => {
   };
 
   return (
-    <section 
-      id="about" 
-      className={`py-20 md:py-28 relative transition-colors ${
-        theme === 'dark' ? 'bg-[#060c1d]' : 'bg-slate-50'
+    <section
+      id="about"
+      className={`py-20 md:py-28 relative border-t transition-colors ${
+        theme === 'dark'
+          ? 'bg-[#091124] border-slate-800/60'
+          : 'bg-slate-50 border-slate-200/80'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -133,16 +135,20 @@ export const AboutSection: React.FC = () => {
 
                 <ul className="space-y-3 text-xs sm:text-sm">
                   <li className="flex items-start gap-2.5">
-                    <div className="p-0.5 rounded-full bg-emerald-500/20 text-emerald-400 mt-0.5 shrink-0">
+                    <div className={`p-0.5 rounded-full mt-0.5 shrink-0 ${
+                      theme === 'dark' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600'
+                    }`}>
                       <Check className="w-3.5 h-3.5" />
                     </div>
                     <span className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>
-                      <strong>Web Development:</strong> Membangun web application, company profile, & web game interaktif dengan Laravel, PHP, MySQL, & JavaScript.
+                      <strong>Web Development:</strong> Membangun web application, company profile, &amp; web game interaktif dengan Laravel, PHP, MySQL, &amp; JavaScript.
                     </span>
                   </li>
 
                   <li className="flex items-start gap-2.5">
-                    <div className="p-0.5 rounded-full bg-emerald-500/20 text-emerald-400 mt-0.5 shrink-0">
+                    <div className={`p-0.5 rounded-full mt-0.5 shrink-0 ${
+                      theme === 'dark' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600'
+                    }`}>
                       <Check className="w-3.5 h-3.5" />
                     </div>
                     <span className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>
@@ -151,7 +157,9 @@ export const AboutSection: React.FC = () => {
                   </li>
 
                   <li className="flex items-start gap-2.5">
-                    <div className="p-0.5 rounded-full bg-emerald-500/20 text-emerald-400 mt-0.5 shrink-0">
+                    <div className={`p-0.5 rounded-full mt-0.5 shrink-0 ${
+                      theme === 'dark' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600'
+                    }`}>
                       <Check className="w-3.5 h-3.5" />
                     </div>
                     <span className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>
@@ -160,11 +168,13 @@ export const AboutSection: React.FC = () => {
                   </li>
 
                   <li className="flex items-start gap-2.5">
-                    <div className="p-0.5 rounded-full bg-emerald-500/20 text-emerald-400 mt-0.5 shrink-0">
+                    <div className={`p-0.5 rounded-full mt-0.5 shrink-0 ${
+                      theme === 'dark' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600'
+                    }`}>
                       <Check className="w-3.5 h-3.5" />
                     </div>
                     <span className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>
-                      <strong>Administrasi & Data:</strong> Pengelolaan arsip dokumen, inventaris barang, dan laporan proyek terstruktur.
+                      <strong>Administrasi &amp; Data:</strong> Pengelolaan arsip dokumen, inventaris barang, dan laporan proyek terstruktur.
                     </span>
                   </li>
                 </ul>

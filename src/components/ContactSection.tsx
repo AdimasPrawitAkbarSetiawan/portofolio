@@ -30,8 +30,10 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className={`py-20 md:py-28 relative transition-colors ${
-        theme === 'dark' ? 'bg-[#070d1e]' : 'bg-slate-100/60'
+      className={`py-20 md:py-28 relative border-t transition-colors ${
+        theme === 'dark'
+          ? 'bg-[#060b19] border-slate-800/60'
+          : 'bg-white border-slate-200/80'
       }`}
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -70,7 +72,7 @@ export const ContactSection: React.FC = () => {
                 }`}>
                   Email Resmi
                 </h3>
-                <p className="text-xs text-slate-400">Siap menerima tawaran &amp; undangan interview</p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Siap menerima tawaran &amp; undangan interview</p>
               </div>
             </div>
 
@@ -136,7 +138,7 @@ export const ContactSection: React.FC = () => {
                 }`}>
                   WhatsApp
                 </h3>
-                <p className="text-xs text-slate-400">Respon cepat untuk diskusi langsung</p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Respon cepat untuk diskusi langsung</p>
               </div>
             </div>
 
@@ -182,7 +184,7 @@ export const ContactSection: React.FC = () => {
                 }`}>
                   LinkedIn
                 </h3>
-                <p className="text-xs text-slate-400">Profil Profesional &amp; Koneksi Karir</p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Profil Profesional &amp; Koneksi Karir</p>
               </div>
             </div>
             <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-blue-400 transition-colors shrink-0" />
@@ -204,12 +206,12 @@ export const ContactSection: React.FC = () => {
                 <GithubIcon className="w-5 h-5" />
               </div>
               <div>
-                <h3 className={`text-base font-bold group-hover:text-cyan-400 transition-colors ${
-                  theme === 'dark' ? 'text-white' : 'text-slate-900'
+                <h3 className={`text-base font-bold transition-colors ${
+                  theme === 'dark' ? 'text-white group-hover:text-cyan-400' : 'text-slate-900 group-hover:text-cyan-600'
                 }`}>
                   GitHub
                 </h3>
-                <p className="text-xs text-slate-400">Repositori Kode &amp; Proyek Web</p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Repositori Kode &amp; Proyek Web</p>
               </div>
             </div>
             <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors shrink-0" />
@@ -220,8 +222,8 @@ export const ContactSection: React.FC = () => {
         {/* Location & Availability Bar */}
         <div className={`mt-8 p-4 rounded-2xl border flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm ${
           theme === 'dark'
-            ? 'bg-slate-900/40 border-slate-800/80 text-slate-300'
-            : 'bg-white border-slate-200 text-slate-600'
+            ? 'bg-slate-900/50 border-slate-800/80 text-slate-300'
+            : 'bg-slate-50 border-slate-200 text-slate-700'
         }`}>
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-blue-500 shrink-0" />
